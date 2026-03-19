@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rabbitmqclient
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rabbitmqclient
+  template:
+    metadata:
+      labels:
+        app: rabbitmqclient
+    spec:
+      containers:
+        - name: rabbitmqclient
+          image: yklee2002/rabbitmqclient:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_RABBITMQ_HOST
+              value: rabbitmq
+            - name: SPRING_RABBITMQ_PORT
+              value: "5672"
+            - name: SPRING_RABBITMQ_USERNAME
+              value: admin
+            - name: SPRING_RABBITMQ_PASSWORD
+              value: admin123
+            - name: APP_RABBIT_EXCHANGE
+              value: myexchange
+            - name: APP_RABBIT_ROUTING_KEY
+              value: mykey
+            - name: APP_RABBIT_QUEUE
+              value: myqueue
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmqclient
+spec:
+  type: NodePort
+  selector:
+    app: rabbitmqclient
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+      nodePort: 30108
