@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: rabbitmqclient
-          image: yklee2002/rabbitmqclient:latest
+          image: doenini/rabbitmqclient:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
